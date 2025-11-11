@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:e_commerce/screens/admin_panel_screen.dart';
 import 'package:e_commerce/screens/cart_screen.dart';
 import 'package:e_commerce/screens/product_detail_screen.dart';
+import 'package:e_commerce/screens/order_history_screen.dart';
 import 'package:e_commerce/widgets/product_card.dart';
 import 'package:e_commerce/providers/cart_provider.dart';
 import 'package:provider/provider.dart';
@@ -94,6 +95,19 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     );
                   },
+                ),
+              );
+            },
+          ),
+
+          // My Orders button
+          IconButton(
+            icon: const Icon(Icons.receipt_long), // A "receipt" icon
+            tooltip: 'My Orders',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const OrderHistoryScreen(),
                 ),
               );
             },

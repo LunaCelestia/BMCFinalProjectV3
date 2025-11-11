@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 import 'screens/Auth_wrapper.dart';
 // 6. Import CartProvider
 import 'providers/cart_provider.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 void main() async {
   // 1. Make the 'main' function asynchronous
@@ -33,10 +34,22 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // 6. Run the app with Provider
+  // Set persistence (web-safe; no-op on mobile if unsupported)
+  try {
+    await FirebaseAuth.instance.setPersistence(Persistence.LOCAL);
+  } catch (e) {
+    // ignore if not supported
+    print('Auth persistence set error/ignored: $e');
+  }
+
+  // Create provider instance and initialize listener BEFORE runApp
+  final cartProvider = CartProvider();
+  cartProvider.initializeAuthListener();
+
+  // Run the app with the existing provider instance
   runApp(
-    ChangeNotifierProvider(
-      create: (context) => CartProvider(),
+    ChangeNotifierProvider.value(
+      value: cartProvider,
       child: const MyApp(),
     ),
   );
